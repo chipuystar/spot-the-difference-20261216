@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWIN SHIFT — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-title">TWIN<span>SHIFT</span></div>
+      <div class="brand-sub">TWO PICTURES · ONE LIAR</div>
+    </div>
+    <div class="hud-box scene-box">
+      <div class="hud-label" id="scene-kicker">SCENE 1 / 4</div>
+      <div class="hud-value scene-name" id="scene-name">MIDNIGHT MARKET</div>
+    </div>
+    <div class="hud-box remain-box">
+      <div class="hud-label">DIFFERENCES LEFT</div>
+      <div class="remain-row"><span id="remain-num">8</span><span class="remain-of" id="remain-of">/ 8</span></div>
+      <div id="pips"></div>
+    </div>
+    <div class="hud-box timer-box">
+      <div class="hud-label">TIME</div>
+      <div class="hud-value" id="timer-num">2:30</div>
+      <div class="timer-track"><div id="timer-fill"></div></div>
+    </div>
+    <div class="hud-box score-box">
+      <div class="hud-label">SCORE</div>
+      <div class="hud-value" id="score-num">0</div>
+      <div class="combo" id="combo">COMBO ×1</div>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-hint" class="btn btn-gold" title="Hint (H)">💡 HINT <span id="hint-count">3</span></button>
+      <button id="btn-pause" class="btn" title="Pause (P)">❚❚</button>
+      <button id="btn-sound" class="btn" title="Sound (M)">♪</button>
+      <button id="btn-menu" class="btn" title="Menu (Esc)">☰</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <figure class="panel" id="panel-a">
+      <canvas id="canvas-a" width="600" height="600"></canvas>
+      <figcaption><span class="tag tag-a">PICTURE A</span><span class="tag-note">the honest one?</span></figcaption>
+    </figure>
+    <div id="vs-badge">VS</div>
+    <figure class="panel" id="panel-b">
+      <canvas id="canvas-b" width="600" height="600"></canvas>
+      <figcaption><span class="tag tag-b">PICTURE B</span><span class="tag-note">spot every lie</span></figcaption>
+    </figure>
+
+    <div id="toast" aria-live="polite"></div>
+
+    <section id="overlay" class="show">
+      <div class="card" id="card-menu">
+        <div class="kicker">A SPOT-THE-DIFFERENCE HUNT</div>
+        <h1>TWIN<span>SHIFT</span></h1>
+        <p class="tagline">Two near-identical pictures. One of them is lying —<br>find every shift before the clock runs out.</p>
+        <div class="mode-row" id="mode-row">
+          <button class="mode selected" data-mode="campaign"><strong>CAMPAIGN</strong><small>4 scenes · timer · stars</small></button>
+          <button class="mode" data-mode="zen"><strong>ZEN</strong><small>no timer · no penalties</small></button>
+          <button class="mode" data-mode="blitz"><strong>BLITZ 90</strong><small>90s a scene · double score</small></button>
+        </div>
+        <div class="level-row" id="level-row"></div>
+        <button id="btn-play" class="btn btn-big">▶ &nbsp;START HUNTING</button>
+        <div class="how">
+          <span>🖱 Click a difference on <b>either</b> picture</span>
+          <span>⌨ Arrows + Enter mark too</span>
+          <span>H hint · P pause · M mute</span>
+          <span>✗ Wrong clicks cost 5 seconds</span>
+        </div>
+        <div class="best" id="best-line"></div>
+      </div>
+
+      <div class="card hidden" id="card-pause">
+        <h2>PAUSED</h2>
+        <p class="tagline">The pictures wait. They are very patient liars.</p>
+        <button id="btn-resume" class="btn btn-big">▶ &nbsp;RESUME</button>
+        <button id="btn-restart" class="btn btn-wide">↻ RESTART SCENE</button>
+        <button id="btn-quit" class="btn btn-wide">☰ BACK TO MENU</button>
+      </div>
+
+      <div class="card hidden" id="card-end">
+        <div class="kicker" id="end-kicker">SCENE CLEAR</div>
+        <h2 id="end-title">EVERY LIE FOUND!</h2>
+        <div class="stars" id="end-stars">★★★</div>
+        <div class="end-stats" id="end-stats"></div>
+        <button id="btn-next" class="btn btn-big">▶ &nbsp;NEXT SCENE</button>
+        <button id="btn-replay" class="btn btn-wide">↻ REPLAY SCENE</button>
+        <button id="btn-end-menu" class="btn btn-wide">☰ MENU</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footbar">
+    <div id="message">Click a difference on either picture — the twin cursor mirrors your aim.</div>
+    <div class="foot-keys">H HINT · P PAUSE · R RESTART · 1–4 SCENE · M MUTE</div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
